@@ -1,0 +1,479 @@
+[
+  {
+    "text": "확인 대상 a@b.com",
+    "expected": {
+      "email": [
+        "a@b.com"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 first.last@test.co.kr",
+    "expected": {
+      "email": [
+        "first.last@test.co.kr"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 a+tag@foo.io",
+    "expected": {
+      "email": [
+        "a+tag@foo.io"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 a_b@foo.net",
+    "expected": {
+      "email": [
+        "a_b@foo.net"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 help@my-site.org",
+    "expected": {
+      "email": [
+        "help@my-site.org"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 office@a.co",
+    "expected": {
+      "email": [
+        "office@a.co"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 x@y.org",
+    "expected": {
+      "email": [
+        "x@y.org"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 ref@test.dev",
+    "expected": {
+      "email": [
+        "ref@test.dev"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 user2@host.biz",
+    "expected": {
+      "email": [
+        "user2@host.biz"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 pay@accounts.net",
+    "expected": {
+      "email": [
+        "pay@accounts.net"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 \"quoted user\"@example.com",
+    "expected": {
+      "email": [
+        "\"quoted user\"@example.com"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 01012345678",
+    "expected": {
+      "phone": [
+        "010-1234-5678"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 02-123-4567",
+    "expected": {
+      "phone": [
+        "02-123-4567"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 031 1234 5678",
+    "expected": {
+      "phone": [
+        "031-1234-5678"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 051.123.4567",
+    "expected": {
+      "phone": [
+        "051-123-4567"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 010-1111-2222",
+    "expected": {
+      "phone": [
+        "010-1111-2222"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 042-555-1234",
+    "expected": {
+      "phone": [
+        "042-555-1234"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 0212345678",
+    "expected": {
+      "phone": [
+        "02-1234-5678"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 010 4567 9876",
+    "expected": {
+      "phone": [
+        "010-4567-9876"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 031.1234.9999",
+    "expected": {
+      "phone": [
+        "031-1234-9999"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 064-456-7890",
+    "expected": {
+      "phone": [
+        "064-456-7890"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 +82 10 1234 5678",
+    "expected": {
+      "phone": [
+        "010-1234-5678"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2024년 1월 15일",
+    "expected": {
+      "date": [
+        "2024-01-15"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2024/01/15",
+    "expected": {
+      "date": [
+        "2024-01-15"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2024-01-15",
+    "expected": {
+      "date": [
+        "2024-01-15"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2024.2.29",
+    "expected": {
+      "date": [
+        "2024-02-29"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2025-7-3",
+    "expected": {
+      "date": [
+        "2025-07-03"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2026년12월31일",
+    "expected": {
+      "date": [
+        "2026-12-31"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2022/2/9",
+    "expected": {
+      "date": [
+        "2022-02-09"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2020-12-01",
+    "expected": {
+      "date": [
+        "2020-12-01"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2000.1.2",
+    "expected": {
+      "date": [
+        "2000-01-02"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 2019년 3월 2일",
+    "expected": {
+      "date": [
+        "2019-03-02"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 15 January 2024",
+    "expected": {
+      "date": [
+        "2024-01-15"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 10,000원",
+    "expected": {
+      "amount": [
+        [
+          "KRW",
+          10000
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 1억 2천만원",
+    "expected": {
+      "amount": [
+        [
+          "KRW",
+          120000000
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 $100",
+    "expected": {
+      "amount": [
+        [
+          "USD",
+          100
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 100 원",
+    "expected": {
+      "amount": [
+        [
+          "KRW",
+          100
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 1억 원",
+    "expected": {
+      "amount": [
+        [
+          "KRW",
+          100000000
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 500만원",
+    "expected": {
+      "amount": [
+        [
+          "KRW",
+          5000000
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 $1,000",
+    "expected": {
+      "amount": [
+        [
+          "USD",
+          1000
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 3천원",
+    "expected": {
+      "amount": [
+        [
+          "KRW",
+          3000
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 17,500원",
+    "expected": {
+      "amount": [
+        [
+          "KRW",
+          17500
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 $ 20",
+    "expected": {
+      "amount": [
+        [
+          "USD",
+          20
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 USD 80",
+    "expected": {
+      "amount": [
+        [
+          "USD",
+          80
+        ]
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 https://example.com",
+    "expected": {
+      "url": [
+        "https://example.com"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 http://a.com",
+    "expected": {
+      "url": [
+        "http://a.com"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 https://a.com/?q=x",
+    "expected": {
+      "url": [
+        "https://a.com/?q=x"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 https://a.com/#top",
+    "expected": {
+      "url": [
+        "https://a.com/#top"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 https://a.com:1234/path",
+    "expected": {
+      "url": [
+        "https://a.com:1234/path"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 https://a.com/test",
+    "expected": {
+      "url": [
+        "https://a.com/test"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 https://a.com/a-b",
+    "expected": {
+      "url": [
+        "https://a.com/a-b"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 https://a.com/a_b",
+    "expected": {
+      "url": [
+        "https://a.com/a_b"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 https://b.net/abc",
+    "expected": {
+      "url": [
+        "https://b.net/abc"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 https://b.net/one/two",
+    "expected": {
+      "url": [
+        "https://b.net/one/two"
+      ]
+    }
+  },
+  {
+    "text": "확인 대상 www.example.com",
+    "expected": {
+      "url": [
+        "www.example.com"
+      ]
+    }
+  },
+  {
+    "text": "존재하지 않는 날짜 2023-02-29",
+    "expected": {}
+  }
+]

@@ -1,0 +1,378 @@
+{
+  "extraction": {
+    "email": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1
+    },
+    "phone": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1
+    },
+    "date": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1
+    },
+    "amount": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1
+    },
+    "url": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "tp": 10,
+      "fp": 0,
+      "fn": 1
+    }
+  },
+  "sentiment": {
+    "False": {
+      "accuracy": 0.7,
+      "macro_f1": 0.6998799519807923
+    },
+    "True": {
+      "accuracy": 0.715,
+      "macro_f1": 0.7148217636022514
+    }
+  },
+  "extraction_errors": [
+    {
+      "kind": "email",
+      "text": "확인 대상 \"quoted user\"@example.com",
+      "expected": [
+        "\"\\\"quoted user\\\"@example.com\""
+      ],
+      "predicted": []
+    },
+    {
+      "kind": "phone",
+      "text": "확인 대상 +82 10 1234 5678",
+      "expected": [
+        "\"010-1234-5678\""
+      ],
+      "predicted": []
+    },
+    {
+      "kind": "date",
+      "text": "확인 대상 15 January 2024",
+      "expected": [
+        "\"2024-01-15\""
+      ],
+      "predicted": []
+    },
+    {
+      "kind": "amount",
+      "text": "확인 대상 USD 80",
+      "expected": [
+        "[\"USD\", 80]"
+      ],
+      "predicted": []
+    },
+    {
+      "kind": "url",
+      "text": "확인 대상 www.example.com",
+      "expected": [
+        "\"www.example.com\""
+      ],
+      "predicted": []
+    }
+  ],
+  "sentiment_errors": [
+    {
+      "id": "cv000_29590.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv001_18431.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv003_11664.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv004_11636.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv008_29435.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv009_29592.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv010_29198.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv013_10159.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv022_12864.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv024_6778.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv029_18643.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv030_21593.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv034_29647.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv038_9749.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv041_21113.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv046_10188.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv050_11175.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv053_21822.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv059_28885.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv063_28997.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv064_24576.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv067_19774.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv069_10801.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv070_12289.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv079_11933.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv080_13465.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv091_7400.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv092_28017.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv097_24970.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv098_15435.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv099_10534.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv001_19502.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv002_17424.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv010_29063.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv014_15600.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv017_23487.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv018_21672.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv023_13847.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv026_29229.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv028_26964.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv029_19943.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv033_25680.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv039_5963.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv042_11927.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv051_10751.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv054_4101.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv056_14663.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv058_8469.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv059_28723.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv061_9321.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv066_11668.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv075_6250.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv077_23172.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv088_25274.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv090_0049.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv094_27868.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
+      "id": "cv097_26081.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    }
+  ]
+}
