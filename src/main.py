@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 from datetime import date
+from decimal import Decimal
 import json
 from pathlib import Path
 import re
@@ -12,8 +13,8 @@ from sklearn.metrics import accuracy_score, f1_score
 PATTERNS = {
     'email': r'(?<![\w.+-])[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-zA-Z]{2,}(?![\w-])',
     'phone': r'(?<!\d)(02|01[016789]|0[3-6]\d)[. -]?(\d{3,4})[. -]?(\d{4})(?!\d)',
-    'date': r'(?<!\d)(\d{4})(?:년\s*|[-/.])(\d{1,2})(?:월\s*|[-/.])(\d{1,2})(?:일)?(?!\d)',
-    'amount': r'(?<![\w,])(?:\$\s*[\d,]*\d|\d[\d,]*(?:\s*[억천백십만]+\s*(?:\d[\d,]*)?)*\s*원)',
+    'date': r'(?<!\d)(?:\d{4}년\s*\d{1,2}월\s*\d{1,2}일|\d{4}(?P<separator>[-/.])\d{1,2}(?P=separator)\d{1,2})(?!\d)',
+    'amount': r'(?<![\d,.])(?:\$\s*\d[\d,]*(?:\.\d{1,2})?(?![\d,]|\.\d)|\d[\d,]*(?:\s*[억천백십만]+\s*(?:\d[\d,]*)?)*\s*원)',
     'url': r'https?://[^\s<>"\']+',
 }
 UNITS = {'': 1, '십': 10, '백': 100, '천': 1000, '만': 10000, '십만': 10**5,
@@ -28,7 +29,7 @@ def extract(text):
             value = match.group()
             if kind == 'date':
                 try:
-                    value = date(*map(int, match.groups())).isoformat()
+                    value = date(*map(int, re.findall(r'\d+', value))).isoformat()
                 except ValueError:
                     continue
             elif kind == 'phone':
@@ -36,7 +37,9 @@ def extract(text):
             elif kind == 'amount':
                 number = re.sub(r'[\s,원]', '', value)
                 if number.startswith('$'):
-                    value = ['USD', int(number[1:])]
+                    amount = Decimal(number[1:])
+                    value = ['USD', int(amount)] if amount == amount.to_integral_value() else [
+                        'USD', format(amount, '.2f')]
                 else:
                     pieces = re.findall(r'(\d+)([억천백십만]*)', number)
                     if any(unit not in UNITS for _, unit in pieces):
@@ -60,7 +63,7 @@ def sentiment(text, dictionary, rules=True):
     """부정어 수의 홀짝과 가까운 강조어를 감성 단어에 적용한다."""
     context = []
     score = 0.
-    for word in re.findall(r"[a-z]+(?:'[a-z]+)?|[.!?;,]", text.lower()):
+    for word in re.findall(r"[a-z]+(?:[-'][a-z]+)*|[.!?;,]", text.lower()):
         if word in '.!?;,' or word in {'but', 'however'}:
             context.clear()
             continue
@@ -94,9 +97,10 @@ def evaluate(examples, reviews, dictionary):
                                           tp=tp, fp=fp, fn=fn)
     labels = [row['label'] for row in reviews]
     for rules in (False, True):
-        predictions = ['pos' if sentiment(row['text'], dictionary, rules) > 0 else 'neg' for row in reviews]
+        scores = [sentiment(row['text'], dictionary, rules) for row in reviews]
+        predictions = ['pos' if score > 0 else 'neg' for score in scores]
         output['sentiment'][str(rules)] = dict(accuracy=accuracy_score(labels, predictions),
-                                              macro_f1=f1_score(labels, predictions, average='macro'))
+                                              macro_f1=f1_score(labels, predictions, average='macro'), ties=scores.count(0))
         if rules:
             output['sentiment_errors'] = [dict(id=row['id'], actual=row['label'], predicted=p) for row, p in zip(reviews, predictions)
                                           if row['label'] != p]
@@ -111,10 +115,12 @@ def main():
     parser.add_argument('--examples', type=Path, default=Path('data/extraction.json'))
     parser.add_argument('--reviews', type=Path, help='pos, neg 하위 폴더')
     args = parser.parse_args()
-    dictionary = {}
-    for name, value in [('positive', 1), ('negative', -1)]:
+    words_by_polarity = {}
+    for name in ('positive', 'negative'):
         words = (args.lexicon/f'{name}.txt').read_text(encoding='latin-1').splitlines()
-        dictionary.update({w.strip(): value for w in words if w.strip() and not w.startswith(';')})
+        words_by_polarity[name] = {w.strip() for w in words if w.strip() and not w.startswith(';')}
+    positive, negative = words_by_polarity['positive'], words_by_polarity['negative']
+    dictionary = {word: 1 if word in positive else -1 for word in positive ^ negative}
     if len(dictionary) < 200:
         parser.error('유효한 감성 단어가 최소 200개 필요합니다.')
     if args.text is not None:

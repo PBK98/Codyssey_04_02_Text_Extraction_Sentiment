@@ -23,8 +23,8 @@
     },
     "amount": {
       "precision": 1.0,
-      "recall": 0.9090909090909091,
-      "tp": 10,
+      "recall": 0.9285714285714286,
+      "tp": 13,
       "fp": 0,
       "fn": 1
     },
@@ -39,11 +39,13 @@
   "sentiment": {
     "False": {
       "accuracy": 0.7,
-      "macro_f1": 0.6998799519807923
+      "macro_f1": 0.6998799519807923,
+      "ties": 5
     },
     "True": {
-      "accuracy": 0.715,
-      "macro_f1": 0.7148217636022514
+      "accuracy": 0.72,
+      "macro_f1": 0.7197477729956961,
+      "ties": 4
     }
   },
   "extraction_errors": [
@@ -115,11 +117,6 @@
       "predicted": "neg"
     },
     {
-      "id": "cv009_29592.txt",
-      "actual": "pos",
-      "predicted": "neg"
-    },
-    {
       "id": "cv010_29198.txt",
       "actual": "pos",
       "predicted": "neg"
@@ -146,6 +143,11 @@
     },
     {
       "id": "cv030_21593.txt",
+      "actual": "pos",
+      "predicted": "neg"
+    },
+    {
+      "id": "cv033_24444.txt",
       "actual": "pos",
       "predicted": "neg"
     },
@@ -245,6 +247,11 @@
       "predicted": "neg"
     },
     {
+      "id": "cv000_29416.txt",
+      "actual": "neg",
+      "predicted": "pos"
+    },
+    {
       "id": "cv001_19502.txt",
       "actual": "neg",
       "predicted": "pos"
@@ -256,11 +263,6 @@
     },
     {
       "id": "cv010_29063.txt",
-      "actual": "neg",
-      "predicted": "pos"
-    },
-    {
-      "id": "cv014_15600.txt",
       "actual": "neg",
       "predicted": "pos"
     },
@@ -331,11 +333,6 @@
     },
     {
       "id": "cv059_28723.txt",
-      "actual": "neg",
-      "predicted": "pos"
-    },
-    {
-      "id": "cv061_9321.txt",
       "actual": "neg",
       "predicted": "pos"
     },
